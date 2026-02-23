@@ -1,0 +1,1676 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método do Criador de Conteúdo | Página Educacional</title>
+<meta name="description" content="Página educacional com método, ganchos virais, roteiro e um guia bônus para começar como criador de conteúdo com consistência e clareza.">
+
+<style>
+  :root{
+    --bg:#0b1024;
+    --bg2:#0f1633;
+    --card:rgba(255,255,255,.06);
+    --card2:rgba(255,255,255,.05);
+    --text:rgba(255,255,255,.92);
+    --muted:rgba(255,255,255,.68);
+    --border:rgba(255,255,255,.12);
+    --shadow:0 20px 70px rgba(0,0,0,.45);
+    --radius:18px;
+
+    --p1:#7c3aed;
+    --p2:#22c55e;
+    --p3:#06b6d4;
+    --warn:#f59e0b;
+
+    --btn:rgba(255,255,255,.10);
+    --btnHover:rgba(255,255,255,.16);
+    --ring:rgba(124,58,237,.35);
+  }
+
+  [data-theme="light"]{
+    --bg:#f6f7fb;
+    --bg2:#ffffff;
+    --card:rgba(0,0,0,.05);
+    --card2:rgba(0,0,0,.04);
+    --text:rgba(0,0,0,.88);
+    --muted:rgba(0,0,0,.62);
+    --border:rgba(0,0,0,.12);
+    --shadow:0 18px 55px rgba(0,0,0,.14);
+    --btn:rgba(0,0,0,.06);
+    --btnHover:rgba(0,0,0,.10);
+    --ring:rgba(124,58,237,.22);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family: ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+    background:
+      radial-gradient(1200px 700px at 12% 10%, rgba(124,58,237,.22), transparent 60%),
+      radial-gradient(1000px 650px at 85% 18%, rgba(6,182,212,.18), transparent 55%),
+      radial-gradient(900px 600px at 50% 92%, rgba(34,197,94,.16), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+  }
+
+  /* progress bar (top) */
+  .readbar{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background: linear-gradient(90deg, var(--p2), var(--p3), var(--p1));
+    z-index:200;
+  }
+
+  .noise{
+    pointer-events:none;
+    position:fixed; inset:0;
+    opacity:.06;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+    animation: drift 9s linear infinite;
+    z-index:1;
+  }
+  @keyframes drift{ from{transform:translate3d(0,0,0)} to{transform:translate3d(-30px,20px,0)} }
+
+  .wrap{width:min(1120px,92vw);margin:0 auto; position:relative; z-index:2;}
+
+  header{
+    position:sticky; top:0; z-index:120;
+    backdrop-filter: blur(14px);
+    background: linear-gradient(to bottom, rgba(0,0,0,.28), rgba(0,0,0,.08));
+    border-bottom:1px solid var(--border);
+  }
+  [data-theme="light"] header{
+    background: linear-gradient(to bottom, rgba(255,255,255,.80), rgba(255,255,255,.58));
+  }
+
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 12px 0;
+    gap:12px;
+  }
+
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    text-decoration:none; color:var(--text);
+  }
+  .logo{
+    width:42px; height:42px; border-radius:16px;
+    background:
+      radial-gradient(14px 14px at 30% 30%, rgba(255,255,255,.35), transparent 60%),
+      linear-gradient(135deg, var(--p1), var(--p3));
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,.18);
+  }
+  [data-theme="light"] .logo{border-color:rgba(0,0,0,.08)}
+  .brand b{font-size:14px; letter-spacing:.2px}
+  .brand span{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+
+  .navlinks{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+
+  .pill{
+    appearance:none;
+    border: 1px solid var(--border);
+    background: var(--btn);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius:999px;
+    cursor:pointer;
+    font-weight: 750;
+    font-size: 13px;
+    text-decoration:none;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    display:inline-flex; gap:8px; align-items:center;
+  }
+  .pill:hover{background:var(--btnHover); transform: translateY(-1px)}
+  .pill:focus{outline:none; box-shadow:0 0 0 4px var(--ring)}
+
+  .kbd{
+    font-size: 11px; opacity: .75;
+    border: 1px solid var(--border);
+    padding: 2px 6px; border-radius: 8px;
+    background: rgba(255,255,255,.05);
+  }
+  [data-theme="light"] .kbd{background: rgba(0,0,0,.04)}
+
+  section{padding: 46px 0;}
+
+  /* hero */
+  .hero{
+    padding: 56px 0 18px;
+  }
+  .heroGrid{
+    display:grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap:14px;
+    align-items:stretch;
+  }
+  @media (max-width: 960px){ .heroGrid{grid-template-columns:1fr;} }
+
+  .card{
+    background: linear-gradient(180deg, var(--card), var(--card2));
+    border:1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .heroMain{ padding: 26px; position:relative; overflow:hidden; }
+  .glow{
+    position:absolute; inset:-60px -60px auto auto;
+    width: 240px; height: 240px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(124,58,237,.46), transparent 60%),
+      radial-gradient(circle at 60% 70%, rgba(6,182,212,.30), transparent 60%);
+    filter: blur(12px);
+    opacity:.95;
+    transform: rotate(12deg);
+  }
+
+  .tag{
+    display:inline-flex; gap:8px; align-items:center;
+    padding: 7px 12px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background: rgba(255,255,255,.06);
+    color: var(--muted);
+    font-weight: 800;
+    font-size: 13px;
+  }
+  [data-theme="light"] .tag{background: rgba(0,0,0,.04)}
+
+  h1{
+    margin: 14px 0 10px;
+    font-size: clamp(28px, 3.8vw, 46px);
+    line-height: 1.04;
+    letter-spacing: -0.7px;
+  }
+  .grad{
+    background: linear-gradient(90deg, var(--p3), var(--p1));
+    -webkit-background-clip:text; background-clip:text;
+    color: transparent;
+  }
+  .sub{
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.65;
+    max-width: 68ch;
+  }
+
+  .ctaRow{
+    margin-top: 18px;
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+  }
+
+  .btnPrimary, .btnGhost{
+    border-radius: 14px;
+    cursor:pointer;
+    font-weight: 900;
+    letter-spacing:.15px;
+    display:inline-flex; align-items:center; gap:10px;
+    text-decoration:none;
+    padding: 12px 14px;
+    transition: transform .15s ease, background .15s ease, filter .15s ease;
+    border:1px solid var(--border);
+  }
+  .btnPrimary{
+    background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(6,182,212,.80));
+    color: rgba(255,255,255,.96);
+    box-shadow: 0 16px 40px rgba(124,58,237,.20);
+    border-color: rgba(255,255,255,.14);
+  }
+  .btnPrimary:hover{transform: translateY(-1px); filter: brightness(1.05);}
+  .btnGhost{
+    background: var(--btn);
+    color: var(--text);
+  }
+  .btnGhost:hover{transform: translateY(-1px); background: var(--btnHover);}
+  .btnPrimary:focus, .btnGhost:focus{outline:none; box-shadow:0 0 0 4px var(--ring);}
+
+  .stats{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:10px;
+    margin-top: 18px;
+  }
+  @media (max-width: 560px){ .stats{grid-template-columns:1fr;} }
+
+  .stat{
+    padding: 12px;
+    border-radius: 16px;
+    border:1px solid var(--border);
+    background: rgba(255,255,255,.05);
+  }
+  [data-theme="light"] .stat{background: rgba(0,0,0,.03)}
+  .stat b{display:block; font-size:14px}
+  .stat small{color: var(--muted); font-weight: 750}
+
+  /* side */
+  .side{padding:18px; display:flex; flex-direction:column; gap:12px;}
+  .sideTop{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .sideTop b{font-size:14px}
+  .progressWrap{
+    padding: 12px;
+    border-radius: 16px;
+    border:1px solid var(--border);
+    background: rgba(255,255,255,.05);
+  }
+  [data-theme="light"] .progressWrap{background: rgba(0,0,0,.03)}
+  .bar{
+    height: 10px; border-radius:999px;
+    background: rgba(255,255,255,.10);
+    overflow:hidden; border:1px solid rgba(255,255,255,.10);
+  }
+  [data-theme="light"] .bar{background: rgba(0,0,0,.06); border-color: rgba(0,0,0,.08)}
+  .bar > i{
+    display:block; height:100%; width:0%;
+    border-radius:999px;
+    background: linear-gradient(90deg, var(--p2), var(--p3), var(--p1));
+    transition: width .35s ease;
+  }
+  .progressMeta{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .miniList{display:grid; gap:10px;}
+  .miniItem{
+    display:flex; gap:10px; align-items:flex-start;
+    padding: 12px;
+    border-radius: 16px;
+    border:1px solid var(--border);
+    background: rgba(255,255,255,.04);
+  }
+  [data-theme="light"] .miniItem{background: rgba(0,0,0,.02)}
+  .dot{
+    width:10px; height:10px; border-radius:999px; margin-top:6px;
+    background: var(--p3);
+    box-shadow: 0 0 0 6px rgba(6,182,212,.12);
+    flex: 0 0 auto;
+  }
+  .miniItem b{font-size:13px; display:block}
+  .miniItem span{color: var(--muted); font-size:12.5px; line-height:1.5}
+
+  /* section headers */
+  .sectionHead{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+    margin-bottom: 14px;
+  }
+  .sectionHead h2{
+    margin:0;
+    font-size: clamp(20px, 2.2vw, 30px);
+    letter-spacing: -0.2px;
+  }
+  .sectionHead p{
+    margin:0;
+    color: var(--muted);
+    max-width: 70ch;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  /* grids */
+  .grid3{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:12px;
+  }
+  @media (max-width: 960px){ .grid3{grid-template-columns:1fr;} }
+
+  .feature{
+    padding: 16px;
+    border-radius: var(--radius);
+    border:1px solid var(--border);
+    background: linear-gradient(180deg, var(--card), var(--card2));
+    box-shadow: var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .chip{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 6px 10px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background: rgba(255,255,255,.05);
+    color: var(--muted);
+  }
+  [data-theme="light"] .chip{background: rgba(0,0,0,.03)}
+  .feature h3{
+    margin: 10px 0 8px;
+    font-size: 16px;
+    letter-spacing: -0.2px;
+  }
+  .feature p{
+    margin:0;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .accent{
+    position:absolute; inset:auto -40px -40px auto;
+    width: 160px; height: 160px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(124,58,237,.35), transparent 60%),
+      radial-gradient(circle at 60% 70%, rgba(34,197,94,.25), transparent 60%);
+    filter: blur(12px);
+    opacity: .75;
+    transform: rotate(14deg);
+  }
+
+  /* hooks block */
+  .hookBox{ padding: 16px; }
+  .hookRow{
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    margin-top: 12px;
+  }
+  .hookCard{
+    padding: 14px;
+    border-radius: 16px;
+    border:1px solid var(--border);
+    background: rgba(255,255,255,.04);
+  }
+  [data-theme="light"] .hookCard{background: rgba(0,0,0,.02)}
+  .hookCard b{display:block; font-size: 13.5px;}
+  .hookCard p{margin: 6px 0 0; color: var(--muted); line-height:1.6; font-size:13px}
+  .hookQuote{
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border:1px dashed rgba(255,255,255,.22);
+    background: rgba(255,255,255,.03);
+    color: rgba(255,255,255,.88);
+    font-weight: 900;
+    line-height: 1.35;
+  }
+  [data-theme="light"] .hookQuote{
+    border-color: rgba(0,0,0,.22);
+    color: rgba(0,0,0,.82);
+    background: rgba(0,0,0,.02);
+  }
+
+  /* accordion */
+  details{
+    border:1px solid var(--border);
+    border-radius:16px;
+    background: rgba(255,255,255,.04);
+    overflow:hidden;
+  }
+  [data-theme="light"] details{background: rgba(0,0,0,.02)}
+  summary{
+    list-style:none;
+    cursor:pointer;
+    padding: 12px 14px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    font-weight: 950;
+    font-size: 13.5px;
+  }
+  summary::-webkit-details-marker{display:none}
+  .sumMeta{
+    color: var(--muted);
+    font-weight: 900;
+    font-size: 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .chev{
+    width:10px; height:10px;
+    border-right:2px solid var(--muted);
+    border-bottom:2px solid var(--muted);
+    transform: rotate(45deg);
+    transition: transform .2s ease;
+    margin-left:6px;
+  }
+  details[open] .chev{ transform: rotate(-135deg); }
+  .detailBody{
+    padding: 0 14px 14px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+  .detailBody ul{margin: 8px 0 0 18px;}
+  .detailBody li{margin: 6px 0;}
+
+  /* checklist */
+  .toolsGrid{
+    display:grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 12px;
+    align-items:start;
+  }
+  @media (max-width: 960px){ .toolsGrid{grid-template-columns:1fr;} }
+
+  .toolCard{ padding: 16px; }
+
+  .checklist{ display:grid; gap:10px; }
+  .check{
+    display:flex; align-items:flex-start; gap:10px;
+    padding: 12px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background: rgba(255,255,255,.04);
+  }
+  [data-theme="light"] .check{background: rgba(0,0,0,.02)}
+  .check input{
+    margin-top:3px;
+    width:18px; height:18px;
+    accent-color: var(--p2);
+    cursor:pointer;
+  }
+  .check b{ display:block; font-size: 13.5px; }
+  .check span{ display:block; margin-top:2px; color: var(--muted); font-size: 12.5px; line-height:1.5; }
+
+  /* "LP-style" sections */
+  .split{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items:stretch;
+  }
+  @media (max-width: 960px){ .split{grid-template-columns:1fr;} }
+
+  .quoteCard{
+    padding: 18px;
+    border-radius: var(--radius);
+    border:1px solid var(--border);
+    background: linear-gradient(180deg, var(--card), var(--card2));
+    box-shadow: var(--shadow);
+  }
+  .quoteCard h3{margin:0 0 8px; font-size:16px;}
+  .quoteCard p{margin:0; color:var(--muted); line-height:1.7; font-size:13.5px;}
+
+  .bullets{
+    margin: 10px 0 0 0;
+    padding: 0 0 0 18px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13.5px;
+  }
+  .bullets li{margin: 6px 0;}
+
+  /* CTA section */
+  .cta{
+    padding: 48px 0 60px;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  }
+  [data-theme="light"] .cta{
+    background: linear-gradient(180deg, rgba(0,0,0,.03), rgba(0,0,0,.01));
+  }
+  .ctaInner{
+    display:grid;
+    grid-template-columns: 1.08fr .92fr;
+    gap: 12px;
+    align-items:stretch;
+  }
+  @media (max-width: 960px){ .ctaInner{grid-template-columns:1fr;} }
+
+  .ctaBox{ padding: 22px; }
+  .ctaBox h2{
+    margin:0 0 10px;
+    font-size: clamp(22px, 2.6vw, 34px);
+    letter-spacing:-0.3px;
+    line-height:1.12;
+  }
+  .ctaBox p{ margin:0; color:var(--muted); line-height:1.7; font-size:14px; }
+  .ctaBullets{ margin-top: 10px; }
+
+  .bigCta{
+    margin-top: 16px;
+    display:flex; gap:10px; flex-wrap:wrap;
+    align-items:center;
+  }
+  .bigCta a{
+    width: fit-content;
+  }
+  .ctaNote{
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  /* testimonials */
+  .testGrid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 960px){ .testGrid{grid-template-columns:1fr;} }
+  .test{
+    padding: 16px;
+    border-radius: var(--radius);
+    border:1px solid var(--border);
+    background: linear-gradient(180deg, var(--card), var(--card2));
+    box-shadow: var(--shadow);
+  }
+  .test p{margin:0; color:var(--muted); line-height:1.65; font-size:13.5px;}
+  .test b{display:block; margin-top:10px; font-size:13px;}
+  .stars{letter-spacing:1px; opacity:.9; margin-bottom:8px;}
+
+  /* sticky bottom CTA */
+  .stickyCta{
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: min(980px, 92vw);
+    padding: 10px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,.38);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+    display:flex;
+    gap:10px;
+    align-items:center;
+    justify-content:space-between;
+    z-index:160;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  [data-theme="light"] .stickyCta{
+    background: rgba(255,255,255,.78);
+  }
+  .stickyCta.show{
+    opacity:1;
+    pointer-events:auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .stickyLeft{
+    display:flex; flex-direction:column; gap:2px;
+    padding: 0 6px;
+  }
+  .stickyLeft b{font-size:13px;}
+  .stickyLeft span{font-size:12px; color:var(--muted); font-weight:800;}
+  .stickyBtn{
+    flex: 0 0 auto;
+    background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(6,182,212,.80));
+    border: 1px solid rgba(255,255,255,.14);
+    color: rgba(255,255,255,.96);
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-weight: 950;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:10px;
+    transition: transform .15s ease, filter .15s ease;
+    white-space:nowrap;
+  }
+  .stickyBtn:hover{transform: translateY(-1px); filter: brightness(1.05);}
+  .stickyBtn:focus{outline:none; box-shadow:0 0 0 4px var(--ring);}
+
+  /* modal / popup */
+  .overlay{
+    position:fixed; inset:0;
+    background: rgba(0,0,0,.62);
+    backdrop-filter: blur(6px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding: 18px;
+    z-index:220;
+  }
+  .modal{
+    width: min(520px, 96vw);
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.06));
+    box-shadow: 0 30px 90px rgba(0,0,0,.55);
+    overflow:hidden;
+    transform: translateY(12px) scale(.98);
+    opacity: 0;
+    transition: transform .22s ease, opacity .22s ease;
+  }
+  [data-theme="light"] .modal{
+    background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.88));
+  }
+  .overlay.show{display:flex;}
+  .overlay.show .modal{transform: translateY(0) scale(1); opacity:1;}
+
+  .modalTop{
+    padding: 16px 16px 0;
+    display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+  }
+  .closeX{
+    appearance:none;
+    border: 1px solid var(--border);
+    background: var(--btn);
+    color: var(--text);
+    width: 38px; height: 38px;
+    border-radius: 14px;
+    cursor:pointer;
+    font-weight: 1000;
+  }
+  .closeX:hover{background: var(--btnHover);}
+  .modalBody{
+    padding: 12px 16px 16px;
+  }
+  .modalBody h3{
+    margin: 0 0 8px;
+    font-size: 18px;
+    letter-spacing: -0.2px;
+  }
+  .modalBody p{
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.65;
+    font-size: 13.5px;
+  }
+  .modalList{
+    margin: 12px 0 0;
+    padding: 0 0 0 18px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13.5px;
+  }
+  .modalActions{
+    padding: 0 16px 16px;
+    display:flex; gap:10px; flex-wrap:wrap;
+  }
+
+  /* toast */
+  .toast{
+    position: fixed;
+    left: 50%;
+    bottom: 90px;
+    transform: translateX(-50%) translateY(20px);
+    opacity: 0;
+    pointer-events:none;
+    padding: 12px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,.35);
+    color: rgba(255,255,255,.92);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+    font-weight: 900;
+    transition: opacity .22s ease, transform .22s ease;
+    max-width: 92vw;
+    text-align:center;
+    z-index: 230;
+  }
+  [data-theme="light"] .toast{
+    background: rgba(255,255,255,.78);
+    color: rgba(0,0,0,.82);
+  }
+  .toast.show{opacity:1; transform: translateX(-50%) translateY(0);}
+
+  /* reveal animations */
+  .reveal{
+    opacity:0;
+    transform: translateY(14px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform: translateY(0);
+  }
+
+  footer{
+    padding: 26px 0 36px;
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+  }
+  .footerGrid{
+    display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .footerGrid b{color: var(--text);}
+  .mutedLink{
+    color: var(--muted);
+    text-decoration:none;
+    border-bottom: 1px dashed rgba(255,255,255,.22);
+  }
+  [data-theme="light"] .mutedLink{border-bottom-color: rgba(0,0,0,.25);}
+  .mutedLink:hover{opacity:.9;}
+
+  /* small screen padding for sticky */
+  .padBottom{ padding-bottom: 110px; }
+</style>
+</head>
+
+<body data-theme="dark" class="padBottom">
+  <div class="readbar" id="readbar"></div>
+  <div class="noise"></div>
+
+  <!-- BONUS MODAL -->
+  <div class="overlay" id="bonusOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Bônus desbloqueado">
+      <div class="modalTop">
+        <div class="tag">🎁 Bônus desbloqueado • guia educacional</div>
+        <button class="closeX" id="closeBonus" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modalBody">
+        <h3>Você acaba de ganhar o <span class="grad">Guia do Criador de Conteúdo</span></h3>
+        <p>
+          Um material direto ao ponto para você sair do “posto quando dá” e começar a crescer com método:
+          clareza, roteiro, consistência e boas práticas de conteúdo.
+        </p>
+        <ul class="modalList">
+          <li>Estrutura de vídeo curto (Hook → 3 pontos → CTA)</li>
+          <li>Modelos de ganchos “virais” por intenção</li>
+          <li>Checklist de gravação + legenda pronta</li>
+        </ul>
+      </div>
+      <div class="modalActions">
+        <button class="btnPrimary" id="goGuideBtn" type="button">Acessar o guia agora ✅</button>
+        <button class="btnGhost" id="copyMiniPlanBtn" type="button">Copiar mini-plano 📋</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXIT-INTENT MODAL (soft) -->
+  <div class="overlay" id="exitOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Antes de sair">
+      <div class="modalTop">
+        <div class="tag">⭐ Dica rápida antes de sair</div>
+        <button class="closeX" id="closeExit" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modalBody">
+        <h3>Quer uma ideia pronta pra postar hoje?</h3>
+        <p>
+          Use este roteiro: <b>“Erro comum → exemplo → 3 passos → CTA para salvar”</b>.
+          Quer? Eu já deixei uma legenda base e um hook gerado pra você.
+        </p>
+      </div>
+      <div class="modalActions">
+        <button class="btnPrimary" id="genHookBtn" type="button">Gerar hook + legenda ✍️</button>
+        <button class="btnGhost" id="closeExit2" type="button">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Voltar ao topo">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <b>Método do Criador de Conteúdo</b>
+            <span>educacional • moderno • “LP de curso” (white) ✨</span>
+          </div>
+        </a>
+
+        <div class="navlinks">
+          <a class="pill" href="#metodo">🧠 Método</a>
+          <a class="pill" href="#ganchos">⚡ Ganchos</a>
+          <a class="pill" href="#blog">📚 Blog</a>
+          <a class="pill" href="#faq">❓ FAQ</a>
+          <button class="pill" id="themeBtn" type="button" title="Alternar tema">🌗 Tema <span class="kbd">T</span></button>
+          <button class="pill" id="openBonusBtn" type="button">🎁 Bônus</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="heroGrid">
+          <div class="card heroMain reveal">
+            <div class="glow" aria-hidden="true"></div>
+            <div class="tag">📚 Página educacional • foco em clareza + consistência</div>
+            <h1>Você não precisa “dar sorte”.<br>Você precisa de <span class="grad">método</span>.</h1>
+            <p class="sub">
+              Aqui você aprende uma estrutura simples (e forte) para criar conteúdo que prende atenção,
+              passa mensagem e constrói confiança — sem depender de tendências e sem promessas milagrosas.
+            </p>
+
+            <div class="ctaRow">
+              <a class="btnPrimary" href="#cta">Quero começar com método ✅</a>
+              <button class="btnGhost" id="jumpChecklistBtn" type="button">Ver checklist do dia 🧾</button>
+              <button class="btnGhost" id="quickHookBtn" type="button">Gerar um hook agora ⚡</button>
+            </div>
+
+            <div class="stats" role="list" aria-label="Pilares">
+              <div class="stat" role="listitem">
+                <b>🎯 Mensagem</b>
+                <small>Uma ideia por conteúdo. Sempre.</small>
+              </div>
+              <div class="stat" role="listitem">
+                <b>🧱 Estrutura</b>
+                <small>Hook → valor → CTA (sem enrolar).</small>
+              </div>
+              <div class="stat" role="listitem">
+                <b>📈 Consistência</b>
+                <small>Rotina simples que você mantém.</small>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card side reveal" aria-label="Progresso e visão rápida">
+            <div class="sideTop">
+              <b>📌 Seu progresso</b>
+              <span class="tag" id="progressBadge">0% completo</span>
+            </div>
+
+            <div class="progressWrap">
+              <div class="bar" aria-label="Barra de progresso"><i id="barFill"></i></div>
+              <div class="progressMeta">
+                <span id="progressText">Marque as tarefas do checklist</span>
+                <span id="progressCount">0/7</span>
+              </div>
+            </div>
+
+            <div class="miniList" aria-label="Pilares rápidos">
+              <div class="miniItem">
+                <div class="dot" style="background:var(--p3)"></div>
+                <div>
+                  <b>Valor real</b>
+                  <span>Ensine, inspire ou entretenha — com responsabilidade.</span>
+                </div>
+              </div>
+              <div class="miniItem">
+                <div class="dot" style="background:var(--p2)"></div>
+                <div>
+                  <b>Repetição inteligente</b>
+                  <span>1 tema → 3 formatos (explica, prova, checklist).</span>
+                </div>
+              </div>
+              <div class="miniItem">
+                <div class="dot" style="background:var(--p1)"></div>
+                <div>
+                  <b>Roteiro curto</b>
+                  <span>Frases curtas, exemplos e fechamento com CTA.</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM / PROMISE (LP-style) -->
+    <section id="metodo">
+      <div class="wrap">
+        <div class="sectionHead reveal">
+          <div>
+            <h2>🧠 O método que faz conteúdo “andar”</h2>
+            <p>
+              A maior parte das pessoas falha porque posta sem direção. Aqui vai um modelo simples
+              que funciona para qualquer nicho educacional: <b>Hook → Prova → Passo a passo → CTA</b>.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <article class="feature reveal">
+            <span class="chip">1) Hook</span>
+            <h3>Ganhe atenção em 2–3s</h3>
+            <p>Faça uma promessa honesta ou aponte um erro comum. Sem exagero, sem “milagre”.</p>
+            <div class="accent" aria-hidden="true"></div>
+          </article>
+
+          <article class="feature reveal">
+            <span class="chip">2) Prova / contexto</span>
+            <h3>Mostre que você sabe o caminho</h3>
+            <p>Exemplo real, mini demonstração, antes/depois lógico, ou uma explicação direta.</p>
+            <div class="accent" aria-hidden="true"></div>
+          </article>
+
+          <article class="feature reveal">
+            <span class="chip">3) Passos + CTA</span>
+            <h3>Feche com ação simples</h3>
+            <p>3 passos curtos + uma ação: salvar, comentar, aplicar, compartilhar.</p>
+            <div class="accent" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <div class="split" style="margin-top:12px;">
+          <div class="quoteCard reveal">
+            <h3>✅ “Viral” de verdade = clareza + repetição</h3>
+            <p>
+              Conteúdo viral não é só trend: é quando a pessoa entende rápido e pensa:
+              “isso era exatamente o que eu precisava”.
+            </p>
+            <ul class="bullets">
+              <li>Uma mensagem por vídeo/post</li>
+              <li>Mesma ideia em formatos diferentes</li>
+              <li>Legenda curta e objetiva</li>
+            </ul>
+          </div>
+
+          <div class="quoteCard reveal">
+            <h3>🎯 O que muda o jogo</h3>
+            <p>Se você fizer apenas isso por 7 dias, sua qualidade sobe muito:</p>
+            <ul class="bullets">
+              <li>Planejar 10 ideias (1 hora)</li>
+              <li>Gravar em lote (1–2 horas)</li>
+              <li>Publicar e analisar (15 min/dia)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOOKS / VIRAL ANGLES -->
+    <section id="ganchos">
+      <div class="wrap">
+        <div class="sectionHead reveal">
+          <div>
+            <h2>⚡ Ganchos “virais” prontos (sem apelação)</h2>
+            <p>
+              Você não precisa inventar do zero. Use modelos por intenção: <b>curiosidade</b>, <b>erro comum</b>,
+              <b>lista rápida</b>, <b>prova</b>, <b>quebra de crença</b>.
+            </p>
+          </div>
+        </div>
+
+        <div class="card hookBox reveal">
+          <p class="hookQuote" id="hookText">“Se eu tivesse começado assim, teria economizado meses.”</p>
+
+          <div class="hookRow">
+            <button class="btnPrimary" id="newHookBtn" type="button">Gerar novo hook ⚡</button>
+            <button class="btnGhost" id="copyHookBtn" type="button">Copiar hook 📋</button>
+            <button class="btnGhost" id="copyCaptionBtn" type="button">Copiar legenda base ✍️</button>
+          </div>
+
+          <div class="grid3" style="margin-top:12px;">
+            <div class="hookCard">
+              <b>Curiosidade</b>
+              <p>“Ninguém fala isso, mas…” / “O detalhe que muda tudo…”</p>
+            </div>
+            <div class="hookCard">
+              <b>Erro comum</b>
+              <p>“Você está fazendo X e por isso seu conteúdo não anda.”</p>
+            </div>
+            <div class="hookCard">
+              <b>Lista rápida</b>
+              <p>“3 passos pra…” / “5 ideias pra postar hoje…”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDE + CHECKLIST + ACCORDION (blog-ish + tools) -->
+    <section id="blog">
+      <div class="wrap">
+        <div class="sectionHead reveal">
+          <div>
+            <h2>📚 Blog educacional (alinhado ao bônus)</h2>
+            <p>
+              Posts curtos e práticos que seguem o mesmo método do guia. Leia, aplique e transforme em conteúdo.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <article class="feature reveal">
+            <span class="chip">Post #1 • Fundamento</span>
+            <h3>Como escolher um tema que você consegue repetir</h3>
+            <p>Escolha um tema + 3 subtemas. Ex.: conceitos, exemplos, erros comuns. Isso vira “linha editorial”.</p>
+            <div class="accent" aria-hidden="true"></div>
+          </article>
+
+          <article class="feature reveal">
+            <span class="chip">Post #2 • Estrutura</span>
+            <h3>Roteiro simples para vídeo curto</h3>
+            <p>Hook (2s) → contexto (1 frase) → 3 passos → CTA (salvar/aplicar).</p>
+            <div class="accent" aria-hidden="true"></div>
+          </article>
+
+          <article class="feature reveal">
+            <span class="chip">Post #3 • Consistência</span>
+            <h3>O jeito “leve” de postar todo dia</h3>
+            <p>Grave em lote + repita modelos. O segredo é manter o processo fácil de sustentar.</p>
+            <div class="accent" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <div class="toolsGrid" style="margin-top:12px;">
+          <div class="card toolCard reveal">
+            <h3 style="margin:0 0 10px; font-size:16px;">📘 Guia rápido (clique para expandir)</h3>
+
+            <div class="accordion" style="display:grid; gap:10px;">
+              <details>
+                <summary>
+                  1) O “posicionamento” em 1 frase
+                  <span class="sumMeta">clareza <i class="chev"></i></span>
+                </summary>
+                <div class="detailBody">
+                  Complete: <b>“Eu ajudo [público] a [resultado] através de [método]”</b>.
+                  <ul>
+                    <li>Evite generalidade: seja específico.</li>
+                    <li>Promessa honesta e aplicável.</li>
+                    <li>Uma mensagem principal por semana.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  2) Estrutura de conteúdo que retém
+                  <span class="sumMeta">roteiro <i class="chev"></i></span>
+                </summary>
+                <div class="detailBody">
+                  Modelo:
+                  <ul>
+                    <li><b>Hook:</b> erro comum / promessa honesta</li>
+                    <li><b>Contexto:</b> 1 frase do “porquê”</li>
+                    <li><b>3 passos:</b> curtos e práticos</li>
+                    <li><b>CTA:</b> “salva”, “aplica”, “me diz nos comentários”</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  3) Legenda que converte sem parecer anúncio
+                  <span class="sumMeta">texto <i class="chev"></i></span>
+                </summary>
+                <div class="detailBody">
+                  Legenda boa = reforço + resumo + CTA.
+                  <ul>
+                    <li>Comece com a frase mais forte.</li>
+                    <li>Use linhas curtas.</li>
+                    <li>Feche com 1 ação.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  4) Checklist rápido de gravação
+                  <span class="sumMeta">produção <i class="chev"></i></span>
+                </summary>
+                <div class="detailBody">
+                  <ul>
+                    <li>Luz de frente</li>
+                    <li>Áudio limpo</li>
+                    <li>Fundo simples</li>
+                    <li>Uma ideia por vídeo</li>
+                    <li>Fechamento com CTA</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="card toolCard reveal">
+            <h3 style="margin:0 0 10px; font-size:16px;">✅ Checklist do dia (marca aqui)</h3>
+
+            <div class="checklist" id="checklist">
+              <label class="check">
+                <input type="checkbox" data-task="1">
+                <div><b>Defini 1 ideia central</b><span>Uma frase que resume seu conteúdo.</span></div>
+              </label>
+              <label class="check">
+                <input type="checkbox" data-task="2">
+                <div><b>Escolhi um público específico</b><span>Pra quem isso é útil hoje?</span></div>
+              </label>
+              <label class="check">
+                <input type="checkbox" data-task="3">
+                <div><b>Escrevi um hook direto</b><span>Erro comum / lista / curiosidade.</span></div>
+              </label>
+              <label class="check">
+                <input type="checkbox" data-task="4">
+                <div><b>Roteiro com 3 pontos</b><span>3 passos curtos + exemplo.</span></div>
+              </label>
+              <label class="check">
+                <input type="checkbox" data-task="5">
+                <div><b>Gravei com áudio e luz ok</b><span>Sem ruído, bem visível.</span></div>
+              </label>
+              <label class="check">
+                <input type="checkbox" data-task="6">
+                <div><b>Coloquei um CTA simples</b><span>Salvar / comentar / aplicar.</span></div>
+              </label>
+              <label class="check">
+                <input type="checkbox" data-task="7">
+                <div><b>Publiquei e anotei o aprendizado</b><span>1 coisa pra melhorar no próximo.</span></div>
+              </label>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btnPrimary" id="copyChecklistBtn" type="button">Copiar checklist 📋</button>
+              <button class="btnGhost" id="resetBtn" type="button">Resetar progresso ♻️</button>
+            </div>
+
+            <p style="margin:12px 0 0; color:var(--muted); font-size:12.5px; line-height:1.6;">
+              💡 A regra é simples: <b>processo fácil</b> = consistência alta = melhora rápida.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS (generic / educational) -->
+    <section>
+      <div class="wrap">
+        <div class="sectionHead reveal">
+          <div>
+            <h2>⭐ O que muda quando você segue método</h2>
+            <p>Resultados aqui são sobre <b>clareza e consistência</b>: menos travar, mais postar e melhorar com dados.</p>
+          </div>
+        </div>
+
+        <div class="testGrid">
+          <div class="test reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Eu estava perdido. Com roteiro e checklist, parei de travar e consegui manter uma rotina simples.”</p>
+            <b>— Relato educacional</b>
+          </div>
+          <div class="test reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Os modelos de ganchos me deram direção. Ficou mais fácil criar ideias e repetir formatos.”</p>
+            <b>— Relato educacional</b>
+          </div>
+          <div class="test reveal">
+            <div class="stars">★★★★★</div>
+            <p>“O maior ganho foi clareza: uma ideia por conteúdo. Meu conteúdo ficou mais direto e útil.”</p>
+            <b>— Relato educacional</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA (BUTTON to Hotmart) -->
+    <section class="cta" id="cta">
+      <div class="wrap">
+        <div class="ctaInner">
+          <div class="card ctaBox reveal">
+            <div class="tag">🚀 Próximo passo</div>
+            <h2>Pronto para virar criador de conteúdo com <span class="grad">método</span>?</h2>
+            <p>
+              Se você quer uma direção mais completa (com sequência, organização e aplicação), clique no botão abaixo.
+              Você será direcionado para a página do produto.
+            </p>
+
+            <ul class="bullets ctaBullets">
+              <li>Modelos prontos: hooks, roteiros e legendas</li>
+              <li>Plano de 7 dias para começar sem travar</li>
+              <li>Processo leve e repetível (sem depender de trend)</li>
+            </ul>
+
+            <div class="bigCta">
+              <a class="btnPrimary" href="https://pay.hotmart.com/W94268863X?sck=HOTMART_PRODUCT_PAGE&off=027xt8tl&hotfeature=32,34&_gl=1*vclauh*_ga*MTk3ODI3OTAzNC4xNzY2MzMzODEw*_ga_GQH2V1F11Q*czE3NjYzMzM4MDkkbzEkZzEkdDE3NjYzMzM4OTgkajYwJGwwJGgw&bid=1766333901681" target="_blank" rel="noopener noreferrer">
+                QUERO ME TORNAR UM CRIADOR DE CONTEÚDO ✅
+              </a>
+              <button class="btnGhost" id="openBonusBtn2" type="button">Ver o bônus 🎁</button>
+            </div>
+
+            <div class="ctaNote">
+              ⚠️ Aviso: este site é educacional. Qualquer compra, entrega e suporte são de responsabilidade do fornecedor na página de pagamento.
+            </div>
+          </div>
+
+          <div class="card ctaBox reveal">
+            <div class="tag">🧩 Ideia pronta pra hoje</div>
+            <h2 style="font-size: clamp(18px, 2.2vw, 28px);">Pegue este “template” e grave em 10 minutos</h2>
+            <p style="margin-top:8px;">
+              Use esse script rápido. Clique para copiar e já gravar.
+            </p>
+
+            <div class="hookCard" style="margin-top:12px;">
+              <b>Roteiro (15–35s)</b>
+              <p id="scriptText">
+                Hook: “O erro que faz seu conteúdo não andar…”<br>
+                Contexto: “Isso acontece porque…”<br>
+                3 passos: “1) … 2) … 3) …”<br>
+                CTA: “Se isso te ajudou, salva pra aplicar depois.”
+              </p>
+            </div>
+
+            <div class="hookRow">
+              <button class="btnPrimary" id="copyScriptBtn" type="button">Copiar roteiro 📋</button>
+              <button class="btnGhost" id="genScriptBtn" type="button">Gerar roteiro novo ⚡</button>
+            </div>
+
+            <p class="ctaNote" style="margin-top:12px;">
+              Dica: grave olhando pra lente e mantendo frases curtas. O objetivo é clareza.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="wrap">
+        <div class="sectionHead reveal">
+          <div>
+            <h2>❓ FAQ rápido</h2>
+            <p>Respostas objetivas para você não travar na execução.</p>
+          </div>
+        </div>
+
+        <div class="toolsGrid">
+          <div class="card toolCard reveal">
+            <div style="display:grid; gap:10px;">
+              <details>
+                <summary>Preciso de equipamento caro? <span class="sumMeta">não <i class="chev"></i></span></summary>
+                <div class="detailBody">
+                  Não. O mínimo é: luz de frente, áudio aceitável e mensagem clara. A consistência pesa mais que “cinema”.
+                </div>
+              </details>
+
+              <details>
+                <summary>Qual a melhor frequência? <span class="sumMeta">consistência <i class="chev"></i></span></summary>
+                <div class="detailBody">
+                  A que você consegue manter. Comece com 3–5 por semana, depois ajuste. Lote ajuda muito.
+                </div>
+              </details>
+
+              <details>
+                <summary>Como ter ideias todo dia? <span class="sumMeta">templates <i class="chev"></i></span></summary>
+                <div class="detailBody">
+                  Use “modelos”: erro comum, lista, passo a passo, comparação, mito/verdade, exemplo prático.
+                  Reaproveite o mesmo tema com ângulos diferentes.
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="card toolCard reveal">
+            <h3 style="margin:0 0 10px; font-size:16px;">📌 Atalho rápido</h3>
+            <p style="margin:0; color:var(--muted); line-height:1.7; font-size:13.5px;">
+              Quer acelerar? Clique em “Bônus” e copie o mini-plano. Aí é só preencher e gravar.
+            </p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btnPrimary" id="openBonusBtn3" type="button">Abrir bônus 🎁</button>
+              <a class="btnGhost" href="#cta">Ir pro botão final ⤵️</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / DISCLAIMER -->
+    <footer>
+      <div class="wrap">
+        <div class="footerGrid">
+          <div>
+            <b>📌 Aviso</b><br>
+            Este site tem caráter <b>exclusivamente educacional e informativo</b>.
+            Não possui vínculo, afiliação, patrocínio ou representação oficial com qualquer plataforma,
+            aplicativo ou serviço de terceiros.
+          </div>
+          <div>
+            <b>🔒 Transparência</b><br>
+            Sem promessas milagrosas. O objetivo é ensinar boas práticas e estimular senso crítico.
+            <br>
+            <a class="mutedLink" href="#top">Voltar ao topo ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- STICKY CTA -->
+  <div class="stickyCta" id="stickyCta">
+    <div class="stickyLeft">
+      <b>Pronto para virar criador de conteúdo?</b>
+      <span>Clique e vá para a página do produto ✅</span>
+    </div>
+    <a class="stickyBtn" href="https://pay.hotmart.com/W94268863X?sck=HOTMART_PRODUCT_PAGE&off=027xt8tl&hotfeature=32,34&_gl=1*vclauh*_ga*MTk3ODI3OTAzNC4xNzY2MzMzODEw*_ga_GQH2V1F11Q*czE3NjYzMzM4MDkkbzEkZzEkdDE3NjYzMzM4OTgkajYwJGwwJGgw&bid=1766333901681" target="_blank" rel="noopener noreferrer">
+      QUERO ME TORNAR UM CRIADOR ✅
+    </a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+
+  const body = document.body;
+  const themeBtn = $("#themeBtn");
+  const toast = $("#toast");
+  const readbar = $("#readbar");
+
+  const bonusOverlay = $("#bonusOverlay");
+  const exitOverlay = $("#exitOverlay");
+  const closeBonus = $("#closeBonus");
+  const closeExit = $("#closeExit");
+  const closeExit2 = $("#closeExit2");
+
+  const openBonusBtn = $("#openBonusBtn");
+  const openBonusBtn2 = $("#openBonusBtn2");
+  const openBonusBtn3 = $("#openBonusBtn3");
+  const goGuideBtn = $("#goGuideBtn");
+
+  const jumpChecklistBtn = $("#jumpChecklistBtn");
+  const quickHookBtn = $("#quickHookBtn");
+  const newHookBtn = $("#newHookBtn");
+  const copyHookBtn = $("#copyHookBtn");
+  const copyCaptionBtn = $("#copyCaptionBtn");
+  const copyMiniPlanBtn = $("#copyMiniPlanBtn");
+  const copyChecklistBtn = $("#copyChecklistBtn");
+  const resetBtn = $("#resetBtn");
+
+  const hookText = $("#hookText");
+  const checklist = $("#checklist");
+  const barFill = $("#barFill");
+  const progressBadge = $("#progressBadge");
+  const progressText = $("#progressText");
+  const progressCount = $("#progressCount");
+
+  const stickyCta = $("#stickyCta");
+
+  const scriptText = $("#scriptText");
+  const copyScriptBtn = $("#copyScriptBtn");
+  const genScriptBtn = $("#genScriptBtn");
+
+  const STORAGE_KEY = "creator_lp_white_v2";
+  const THEME_KEY = "creator_lp_theme_v2";
+  const BONUS_SEEN_KEY = "creator_lp_bonus_seen_v2";
+  const EXIT_SEEN_KEY = "creator_lp_exit_seen_v2";
+
+  const hooks = [
+    "“Ninguém fala isso, mas é o que separa criadores que crescem dos que ficam travados…”",
+    "“O erro que faz seu conteúdo parecer invisível (mesmo você postando).”",
+    "“Se eu tivesse feito isso no começo, teria economizado meses.”",
+    "“3 passos pra transformar uma ideia em conteúdo pronto em 10 minutos.”",
+    "“Pare de tentar ser perfeito. Faz isso aqui e publica hoje.”",
+    "“A diferença entre postar e construir audiência é isso…”",
+    "“Isso aqui aumenta a clareza do seu conteúdo na hora — e pouca gente usa.”",
+    "“Se você só copiar tendência, vai ficar preso. Faz isso primeiro.”",
+    "“O jeito mais simples de nunca ficar sem ideias (usando modelos).”"
+  ];
+
+  const scripts = [
+    `Hook: “O erro que faz seu conteúdo não andar…”\nContexto: “Isso acontece porque você tenta falar tudo de uma vez.”\n3 passos: “1) Uma ideia por vídeo  2) Exemplo curto  3) CTA simples”\nCTA: “Se isso te ajudou, salva pra aplicar depois.”`,
+    `Hook: “3 ideias fáceis pra postar hoje…”\nContexto: “Você não precisa inventar, só repetir modelos.”\n3 passos: “1) Erro comum  2) Lista rápida  3) Passo a passo”\nCTA: “Comenta ‘IDEIAS’ que eu te mando mais modelos.”`,
+    `Hook: “Você está travando por um motivo simples…”\nContexto: “Você não tem um processo leve.”\n3 passos: “1) Planeja 10 temas  2) Grava em lote  3) Reaproveita em 3 formatos”\nCTA: “Salva esse roteiro e aplica por 7 dias.”`
+  ];
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(()=> toast.classList.remove("show"), 2200);
+  }
+
+  function setTheme(t){
+    body.setAttribute("data-theme", t);
+    localStorage.setItem(THEME_KEY, t);
+    showToast(t === "light" ? "Tema claro ☀️" : "Tema escuro 🌙");
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem(THEME_KEY);
+    if(saved === "light" || saved === "dark"){
+      body.setAttribute("data-theme", saved);
+    }
+  }
+
+  function openOverlay(el){
+    el.classList.add("show");
+    el.setAttribute("aria-hidden", "false");
+  }
+  function closeOverlay(el){
+    el.classList.remove("show");
+    el.setAttribute("aria-hidden", "true");
+  }
+
+  async function copyToClipboard(text){
+    try{
+      await navigator.clipboard.writeText(text);
+      showToast("Copiado! 📋");
+    }catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast("Copiado! 📋");
+    }
+  }
+
+  function buildMiniPlan(){
+    return [
+      "📌 MINI-PLANO (conteúdo em 30–45 min)",
+      "",
+      "1) Tema: __________________________________",
+      "2) Público: ________________________________",
+      "3) Hook (2–3s): ____________________________",
+      "4) 3 pontos (curtos):",
+      "   - Ponto 1: ______________________________",
+      "   - Ponto 2: ______________________________",
+      "   - Ponto 3: ______________________________",
+      "5) Exemplo rápido: __________________________",
+      "6) CTA (1 ação): salvar / comentar / aplicar / compartilhar",
+      "",
+      "Checklist técnico:",
+      "• luz de frente • áudio limpo • fundo simples • legenda clara",
+    ].join("\n");
+  }
+
+  function buildCaptionBase(){
+    return [
+      "📌 Um erro comum é __________ (e isso atrasa seu crescimento).",
+      "✅ Faz assim:",
+      "1) __________",
+      "2) __________",
+      "3) __________",
+      "",
+      "Se isso te ajudou, salva pra aplicar depois e me diz nos comentários qual passo você vai fazer hoje. 👇✨"
+    ].join("\n");
+  }
+
+  function buildChecklistText(){
+    return [
+      "✅ CHECKLIST DO DIA (Criador de Conteúdo)",
+      "1) Defini 1 ideia central",
+      "2) Escolhi um público específico",
+      "3) Escrevi um hook direto",
+      "4) Roteiro com 3 pontos",
+      "5) Gravei com áudio e luz ok",
+      "6) Coloquei um CTA simples",
+      "7) Publiquei e anotei 1 aprendizado"
+    ].join("\n");
+  }
+
+  function saveState(state){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+  function loadState(){
+    try{
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { checks: {} };
+    }catch(e){
+      return { checks: {} };
+    }
+  }
+
+  function updateProgress(){
+    const inputs = $$("input[type='checkbox']", checklist);
+    const total = inputs.length;
+    const checked = inputs.filter(i => i.checked).length;
+    const pct = Math.round((checked / total) * 100);
+
+    barFill.style.width = pct + "%";
+    progressBadge.textContent = pct + "% completo";
+    progressCount.textContent = checked + "/" + total;
+
+    if(pct === 0) progressText.textContent = "Marque as tarefas do checklist";
+    else if(pct < 100) progressText.textContent = "Boa! continue ✅";
+    else progressText.textContent = "Fechado! conteúdo pronto 🚀";
+  }
+
+  function applyState(){
+    const state = loadState();
+    const inputs = $$("input[type='checkbox']", checklist);
+    inputs.forEach(inp => {
+      const k = inp.getAttribute("data-task");
+      inp.checked = !!state.checks[k];
+    });
+    updateProgress();
+  }
+
+  function persistChecklist(){
+    const state = loadState();
+    const inputs = $$("input[type='checkbox']", checklist);
+    inputs.forEach(inp => {
+      const k = inp.getAttribute("data-task");
+      state.checks[k] = inp.checked;
+    });
+    saveState(state);
+    updateProgress();
+  }
+
+  function pick(arr){
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function setNewHook(){
+    hookText.textContent = pick(hooks);
+  }
+
+  function setNewScript(){
+    scriptText.textContent = pick(scripts);
+  }
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add("in");
+    });
+  }, { threshold: 0.14 });
+
+  $$(".reveal").forEach(el => io.observe(el));
+
+  // Read progress bar
+  function updateReadbar(){
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const height = doc.scrollHeight - doc.clientHeight;
+    const pct = height > 0 ? (scrollTop / height) * 100 : 0;
+    readbar.style.width = pct + "%";
+  }
+
+  // Sticky CTA: show after user scrolls a bit
+  function updateSticky(){
+    const y = window.scrollY || 0;
+    stickyCta.classList.toggle("show", y > 520);
+  }
+
+  // Exit intent (desktop): show once
+  function setupExitIntent(){
+    const seen = localStorage.getItem(EXIT_SEEN_KEY);
+    if(seen) return;
+
+    let fired = false;
+    document.addEventListener("mouseout", (e)=>{
+      if(fired) return;
+      if(e.clientY <= 0){
+        fired = true;
+        localStorage.setItem(EXIT_SEEN_KEY, "1");
+        openOverlay(exitOverlay);
+      }
+    });
+  }
+
+  // Open bonus on first visit (once), after a short delay
+  function autoBonus(){
+    const seen = localStorage.getItem(BONUS_SEEN_KEY);
+    if(seen) return;
+    setTimeout(()=>{
+      localStorage.setItem(BONUS_SEEN_KEY, "1");
+      openOverlay(bonusOverlay);
+    }, 850);
+  }
+
+  // Events
+  themeBtn.addEventListener("click", ()=>{
+    const current = body.getAttribute("data-theme") || "dark";
+    setTheme(current === "dark" ? "light" : "dark");
+  });
+
+  openBonusBtn.addEventListener("click", ()=> openOverlay(bonusOverlay));
+  openBonusBtn2.addEventListener("click", ()=> openOverlay(bonusOverlay));
+  openBonusBtn3.addEventListener("click", ()=> openOverlay(bonusOverlay));
+
+  closeBonus.addEventListener("click", ()=> closeOverlay(bonusOverlay));
+  bonusOverlay.addEventListener("click", (e)=>{ if(e.target === bonusOverlay) closeOverlay(bonusOverlay); });
+
+  closeExit.addEventListener("click", ()=> closeOverlay(exitOverlay));
+  closeExit2.addEventListener("click", ()=> closeOverlay(exitOverlay));
+  exitOverlay.addEventListener("click", (e)=>{ if(e.target === exitOverlay) closeOverlay(exitOverlay); });
+
+  goGuideBtn.addEventListener("click", ()=>{
+    closeOverlay(bonusOverlay);
+    document.querySelector("#blog").scrollIntoView({ behavior:"smooth" });
+    showToast("Guia aberto no blog 📚");
+  });
+
+  jumpChecklistBtn.addEventListener("click", ()=>{
+    document.querySelector("#blog").scrollIntoView({ behavior:"smooth" });
+    showToast("Pulando pro blog + checklist ✅");
+  });
+
+  quickHookBtn.addEventListener("click", ()=>{
+    setNewHook();
+    document.querySelector("#ganchos").scrollIntoView({ behavior:"smooth" });
+    showToast("Hook gerado ⚡");
+  });
+
+  newHookBtn.addEventListener("click", ()=>{
+    setNewHook();
+    showToast("Novo hook ⚡");
+  });
+
+  copyHookBtn.addEventListener("click", ()=> copyToClipboard(hookText.textContent));
+  copyCaptionBtn.addEventListener("click", ()=> copyToClipboard(buildCaptionBase()));
+  copyMiniPlanBtn.addEventListener("click", ()=> copyToClipboard(buildMiniPlan()));
+  copyChecklistBtn.addEventListener("click", ()=> copyToClipboard(buildChecklistText()));
+
+  copyScriptBtn.addEventListener("click", ()=> copyToClipboard(scriptText.textContent));
+  genScriptBtn.addEventListener("click", ()=> { setNewScript(); showToast("Roteiro novo ⚡"); });
+
+  genHookBtn.addEventListener("click", ()=>{
+    setNewHook();
+    closeOverlay(exitOverlay);
+    copyToClipboard(buildCaptionBase());
+    showToast("Hook + legenda prontos ✅");
+  });
+
+  checklist.addEventListener("change", persistChecklist);
+
+  resetBtn.addEventListener("click", ()=>{
+    localStorage.removeItem(STORAGE_KEY);
+    applyState();
+    showToast("Progresso resetado ♻️");
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener("keydown", (e)=>{
+    if(e.key.toLowerCase() === "t"){
+      const current = body.getAttribute("data-theme") || "dark";
+      setTheme(current === "dark" ? "light" : "dark");
+    }
+    if(e.key === "Escape"){
+      closeOverlay(bonusOverlay);
+      closeOverlay(exitOverlay);
+    }
+  });
+
+  // Init
+  initTheme();
+  applyState();
+  setNewHook();
+  setNewScript();
+  autoBonus();
+  setupExitIntent();
+
+  window.addEventListener("scroll", ()=>{ updateReadbar(); updateSticky(); }, { passive:true });
+  window.addEventListener("resize", updateReadbar);
+
+  updateReadbar();
+  updateSticky();
+})();
+</script>
+
+
+</body></html>
